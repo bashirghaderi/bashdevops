@@ -1,0 +1,116 @@
+mkdir app
+   12  mkdir compose
+   13  mkdir images
+   14  mkdir docker-data
+   15  mkdir logs
+   16  mkdir config
+   17  vim /etc/docker/daemon.json
+   18  systemctl restart docker
+   19  docker pull docker pull openjdk:11
+   20  docker pull openjdk:11
+   21  docker pull sourcemation/jdk-21
+   22  docker images
+   23  docker save sourcemation/jdk-21:latest -o images/jdk-21.tar
+   24  docker images
+   25  docker load -i images/jdk-21.tar 
+   26  docker images
+   27  docker ps -a
+   28  df -h
+   29  ll
+   30  mkdir docker
+   31  cd docker
+   32  vim DockerFile
+   33  ll
+   34  cd ..
+   35  ll
+   36  cd app/
+   37  ll
+   38  java
+   39  docker exec -it sourcemation/jdk-21:latest
+   40  docker run -it sourcemation/jdk-21:latest
+   41  ll
+   42  vim Main.java
+   43  ll
+   46  docker run --rm -v "$PWD":/root/data/app -w /root/data/app openjdk:11 javac Main.java
+   47  docker images
+   48  docker run --rm -v "$PWD":/root/data/app -w /root/data/app sourcemation/jdk-21:latest javac Main.java
+   49  ll
+   50  docker run --rm -v "$PWD":/root/data/app -w /root/data/app sourcemation/jdk-21:latest jar cvf YourJar.jar *
+   51  ll
+   52  mv YourJar.jar app.jar
+   53  ll
+   54  cd ..
+   55  ll
+   56  cd docker
+   57  ll
+   58  cat DockerFile 
+   59  docker build -t my-java-app:1.0
+   60  ll
+   61  docker build -t myjavaapp:1.0
+   62  cp ../app/app.jar .
+   63  ll
+   64  docker build -t myjavaapp:1.0
+   65  docker build -t myjavaapp:1.0 .
+   66  docker images
+   67  ll ../images/
+   68  ll
+   69  vim DockerFile 
+   70  docker build -t myjavaapp:1.0 .
+   71  mv DockerFile Dockerfile 
+   72  docker build -t myjavaapp:1.0 .
+   73  ll ../images/
+   74  docker images
+   75  docker save myjavaapp:1.0 -o ../images/myjavaimg.tar
+   76  cd ..
+   77  ll
+   78  ll docker-data/image/
+   79  ll docker-data/image/overlay2/
+   80  ll docker-data/image/overlay2/imagedb/
+   81  cd docker
+   82  ll
+   83  vim compose.yaml
+   84  docker-compose up -d 
+   85  vim compose.yaml
+   86  docker-compose up -d 
+   87  vim compose.yaml
+   88  docker-compose up -d 
+   89  docker ps
+   90  docker ps -a
+   91  docker logs java-app
+   92  docker logs javaapp
+   93  history 
+root@ubuntu:~/data/docker$ 
+
+root@ubuntu:~/data/docker$ cat Dockerfile 
+FROM sourcemation/jdk-21:latest
+WORKDIR /app
+COPY app.jar app.jar
+ENTRYPOINT ["java","-jar","app.jar"]
+root@ubuntu:~/data/docker$ 
+
+
+root@ubuntu:~/data/docker$ cat compose.yaml 
+version: "3.8"
+services:
+  app:
+    image: myjavaapp:1.0
+    container_name: javaapp
+    
+    volumes:
+    - /root/data/logs:/logs
+root@ubuntu:~/data/docker$ 
+
+root@ubuntu:~/data/docker$ docker images
+                                                                                                                 i Info →   U  In Use
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+myjavaapp:1.0                275a0c03c87b        492MB             0B    U   
+sourcemation/jdk-21:latest   102bd64dafde        492MB             0B    U   
+root@ubuntu:~/data/docker$ 
+
+oot@ubuntu:~/data/docker$ docker ps -a
+CONTAINER ID   IMAGE                        COMMAND                  CREATED          STATUS                      PORTS     NAMES
+bfaffbffbc98   myjavaapp:1.0                "java -jar app.jar"      2 minutes ago    Exited (1) 2 minutes ago              javaapp
+b17486558581   sourcemation/jdk-21:latest   "/__cacert_entrypoin…"   25 minutes ago   Exited (0) 24 minutes ago             relaxed_feynman
+root@ubuntu:~/data/docker$ 
+
+
