@@ -1,0 +1,32 @@
+                Internet
+                    
+                    
+             Ingress Controller
+                    |
+        --------------------------
+        |          |            |
+     Auth      Account     Transfer
+      API         API          API
+        |          |            |
+        --------------------------
+                    |
+                 Kafka
+          |||||||||||||||||||||
+          |                   |
+ Notification         Fraud Detection
+ Service               Service
+
+                    |
+              PostgreSQL
+
+                    |
+                 Redis
+
+                    |
+              Prometheus
+
+                    |
+                Grafana
+
+                    |
+                   Loki

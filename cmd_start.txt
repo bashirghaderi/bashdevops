@@ -1,0 +1,12 @@
+docker info
+dockr stats
+
+run use for image ÈÑÇí ÓÇÎÊ ˜ÇäÊíäÑ ÌÏíÏ
+exec use for container ÈÑÇí ÓÇÎÊ ÑæÓÓ ÌÏíÏ ÏÑ ÏÇÎá ˜ÇäÊíäÑ
+docker run -d --name java-test eclipse-temurin:21-jdk sleep infinity
+docker exec -it java-test bash
+
+docker inspect 
+docker inspect -f '{{.NetworkSettings.IPAddress}}' java-test
+
+docker start java-test
