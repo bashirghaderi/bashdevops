@@ -1,0 +1,30 @@
+version : "3.8"
+services:
+  pong:
+    image: "eclipse-temurin:21"
+    container_name: pong
+    volumes:
+      - /root/web-app:/usr/src/myapp
+    working_dir: /usr/src/myapp
+    networks:
+      - app-network
+    ports:
+      - "8181:8181"
+    command: java Pong 8181
+    restart: unless-stopped
+
+  ping:
+    image: "eclipse-temurin:21"
+    container_name: ping
+    volumes:
+      - /root/web-app:/usr/src/myapp
+    working_dir: /usr/src/myapp
+    networks:
+      - app-network
+    ports:
+      - "8080:8080"
+    command: java Ping 8080 Pong 8181
+    restart: unless-stopped
+networks:
+  app-network:
+    driver: bridge
