@@ -8,8 +8,6 @@ services:
     working_dir: /usr/src/myapp
     networks:
       - app-network
-    ports:
-      - "8181:8181"
     command: java Pong 8181
     restart: unless-stopped
 
