@@ -1,0 +1,5 @@
+apt-get update
+apt-get install default-jdk
+copy pinpong from https://github.com/nkratzke/pingpong/tree/master/pingpong-java/src
+javac Ping.java
+javac Pong.java
