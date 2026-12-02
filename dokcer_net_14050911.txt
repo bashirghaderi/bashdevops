@@ -1,0 +1,25 @@
+
+docker inspect ping
+ip addr
+docker network inspect compose-project_app-network
+docker network ls
+docker exec -it ping bash
+# network Tshoot
+docker run --rm -t --network compose-project_app-network nicolaka/netshoot
+# network Tshoot use container
+docker run --rm -it --network container:ping --cap-add NET_ADMIN --cap-add NET_RAW nicolaka/netshoot
+ip -br link
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp1s0           UP             72:77:ad:14:e8:4f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           7a:8f:6e:d2:fe:50 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-9ec79daac595  UP             1e:2c:fc:38:0c:66 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth7f08232@if2  UP             b2:a4:56:f8:6b:6e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethffbefcc@if2  UP             66:d8:68:cf:58:ed <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethb1885d9@if2  UP             d6:da:be:16:23:0f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  برای هر کانتینر یک veth ساخته می وشد. 
+  برای هر نتورک که در کامپوز تعریف می کنیم یک بریج می سازد که با اون داکر0 فرق دارد و مستقل اس اینا رو روی هاست می سازد شبکه اختصاصی کامپوز
+  bridge link
+نشون میده هر شبکه کانتینر به کدام بریج کامپوز وصل هست
+docker inspect -f '{{.State.Pid}}' ping
+nsenter -t 15185 -n ip -o link show eth0
+خروجی این بعد از if عدد سطر اینترفیسی که توی هاست به کانتینر مربوطه وصله
